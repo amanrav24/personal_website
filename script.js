@@ -1,206 +1,291 @@
-// ===== Interactive 3D Icosahedron =====
+// ===== 3D Floating Cubes Background =====
 (function () {
-  const canvas = document.getElementById('geo-canvas');
+  const canvas = document.getElementById('hero-bg-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
-  // High-DPI support
   const dpr = window.devicePixelRatio || 1;
-  function resizeCanvas() {
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
+  let W, H;
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    W = rect.width;
+    H = rect.height;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
+  resize();
+  window.addEventListener('resize', resize);
 
-  const W = () => canvas.getBoundingClientRect().width;
-  const H = () => canvas.getBoundingClientRect().height;
-
-  // Icosahedron vertices
-  const phi = (1 + Math.sqrt(5)) / 2;
-  const rawVerts = [
-    [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
-    [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
-    [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
-  ];
-
-  // Normalize to unit sphere
-  const len = Math.sqrt(1 + phi * phi);
-  const vertices = rawVerts.map(v => [v[0] / len, v[1] / len, v[2] / len]);
-
-  // Edges
-  const edges = [];
-  for (let i = 0; i < vertices.length; i++) {
-    for (let j = i + 1; j < vertices.length; j++) {
-      const dx = vertices[i][0] - vertices[j][0];
-      const dy = vertices[i][1] - vertices[j][1];
-      const dz = vertices[i][2] - vertices[j][2];
-      const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-      if (dist < 1.2) edges.push([i, j]);
-    }
-  }
-
-  // Faces (20 triangles)
-  const faces = [
-    [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
-    [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
-    [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
-    [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]
-  ];
-
-  let rotX = 0.4;
-  let rotY = 0.3;
-  let autoRotX = 0.003;
-  let autoRotY = 0.005;
-  let isDragging = false;
-  let lastMouse = { x: 0, y: 0 };
-
-  canvas.addEventListener('mousedown', (e) => {
-    isDragging = true;
-    lastMouse = { x: e.clientX, y: e.clientY };
+  // Mouse parallax (smoothed)
+  let mouseX = 0.5, mouseY = 0.5;
+  let targetMouseX = 0.5, targetMouseY = 0.5;
+  canvas.parentElement.addEventListener('mousemove', (e) => {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    targetMouseX = (e.clientX - rect.left) / rect.width;
+    targetMouseY = (e.clientY - rect.top) / rect.height;
   });
 
-  canvas.addEventListener('mousemove', (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - lastMouse.x;
-    const dy = e.clientY - lastMouse.y;
-    rotY += dx * 0.008;
-    rotX += dy * 0.008;
-    lastMouse = { x: e.clientX, y: e.clientY };
-  });
-
-  canvas.addEventListener('mouseup', () => { isDragging = false; });
-  canvas.addEventListener('mouseleave', () => { isDragging = false; });
-
-  // Touch support
-  canvas.addEventListener('touchstart', (e) => {
-    e.preventDefault();
-    isDragging = true;
-    lastMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-  }, { passive: false });
-
-  canvas.addEventListener('touchmove', (e) => {
-    if (!isDragging) return;
-    e.preventDefault();
-    const dx = e.touches[0].clientX - lastMouse.x;
-    const dy = e.touches[0].clientY - lastMouse.y;
-    rotY += dx * 0.008;
-    rotX += dy * 0.008;
-    lastMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-  }, { passive: false });
-
-  canvas.addEventListener('touchend', () => { isDragging = false; });
-
-  function rotatePoint(p) {
-    let [x, y, z] = p;
-    // Rotate around X
-    let cosA = Math.cos(rotX), sinA = Math.sin(rotX);
-    let y1 = y * cosA - z * sinA;
-    let z1 = y * sinA + z * cosA;
-    // Rotate around Y
-    let cosB = Math.cos(rotY), sinB = Math.sin(rotY);
-    let x2 = x * cosB + z1 * sinB;
-    let z2 = -x * sinB + z1 * cosB;
-    return [x2, y1, z2];
+  // 3D math helpers
+  function rotatePoint3D(x, y, z, cosX, sinX, cosY, sinY, cosZ, sinZ) {
+    // Rotate X
+    let y1 = y * cosX - z * sinX;
+    let z1 = y * sinX + z * cosX;
+    // Rotate Y
+    let x2 = x * cosY + z1 * sinY;
+    let z2 = -x * sinY + z1 * cosY;
+    // Rotate Z
+    let x3 = x2 * cosZ - y1 * sinZ;
+    let y3 = x2 * sinZ + y1 * cosZ;
+    return [x3, y3, z2];
   }
 
-  function project(p) {
-    const w = W();
-    const h = H();
-    const scale = Math.min(w, h) * 0.35;
-    const perspective = 3;
-    const factor = perspective / (perspective + p[2]);
-    return [
-      w / 2 + p[0] * scale * factor,
-      h / 2 + p[1] * scale * factor,
-      p[2]
-    ];
-  }
+  // A cube has 8 vertices and 6 faces
+  // Unit cube corners from -1 to 1
+  const cubeVerts = [
+    [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], // back face
+    [-1, -1,  1], [1, -1,  1], [1, 1,  1], [-1, 1,  1], // front face
+  ];
+  // 6 faces as vertex index quads + face normal
+  const cubeFaces = [
+    { verts: [0, 1, 2, 3], normal: [0, 0, -1] },  // back
+    { verts: [4, 5, 6, 7], normal: [0, 0, 1] },   // front
+    { verts: [0, 1, 5, 4], normal: [0, -1, 0] },  // bottom
+    { verts: [2, 3, 7, 6], normal: [0, 1, 0] },   // top
+    { verts: [0, 3, 7, 4], normal: [-1, 0, 0] },  // left
+    { verts: [1, 2, 6, 5], normal: [1, 0, 0] },   // right
+  ];
 
-  function draw() {
-    const w = W();
-    const h = H();
-    ctx.clearRect(0, 0, w, h);
+  const CUBE_COUNT = 18;
+  const cubes = [];
 
-    if (!isDragging) {
-      rotX += autoRotX;
-      rotY += autoRotY;
+  // Light direction (normalized) - top-right-front
+  const lightDir = [0.3, -0.5, 0.8];
+  const lightLen = Math.sqrt(lightDir[0] ** 2 + lightDir[1] ** 2 + lightDir[2] ** 2);
+  lightDir[0] /= lightLen; lightDir[1] /= lightLen; lightDir[2] /= lightLen;
+
+  class FloatingCube {
+    constructor() {
+      this.reset(true);
     }
 
-    const transformed = vertices.map(v => rotatePoint(v));
-    const projected = transformed.map(v => project(v));
+    reset(initial) {
+      // Much bigger sizes: 80-280px
+      this.size = 80 + Math.random() * 200;
+      this.x = Math.random() * 1.4 - 0.2;
+      this.y = Math.random() * 1.4 - 0.2;
+      this.z = Math.random(); // depth 0=far, 1=near
 
-    // Sort faces by average Z depth (painter's algorithm)
-    const sortedFaces = faces.map((face, i) => {
-      const avgZ = (transformed[face[0]][2] + transformed[face[1]][2] + transformed[face[2]][2]) / 3;
-      return { face, avgZ, i };
-    }).sort((a, b) => a.avgZ - b.avgZ);
+      const depthFactor = 0.3 + this.z * 0.7;
+      this.vx = (Math.random() - 0.5) * 0.00015 * depthFactor;
+      this.vy = -0.00005 - Math.random() * 0.00015 * depthFactor;
+      this.vz = (Math.random() - 0.5) * 0.00005;
 
-    // Draw filled faces
-    for (const { face, avgZ } of sortedFaces) {
-      const p0 = projected[face[0]];
-      const p1 = projected[face[1]];
-      const p2 = projected[face[2]];
+      // Slow, graceful rotation
+      this.rotX = Math.random() * Math.PI * 2;
+      this.rotY = Math.random() * Math.PI * 2;
+      this.rotZ = Math.random() * Math.PI * 2;
+      this.rotSpeedX = (Math.random() - 0.5) * 0.004 * depthFactor;
+      this.rotSpeedY = (Math.random() - 0.5) * 0.005 * depthFactor;
+      this.rotSpeedZ = (Math.random() - 0.5) * 0.002 * depthFactor;
 
-      // Depth-based opacity
-      const depthNorm = (avgZ + 1) / 2; // 0 (far) to 1 (near)
-      const alpha = 0.03 + depthNorm * 0.06;
+      // Color variants
+      const blueVariants = [
+        { r: 59, g: 130, b: 246 },
+        { r: 96, g: 165, b: 250 },
+        { r: 37, g: 99, b: 235 },
+        { r: 29, g: 78, b: 216 },
+        { r: 79, g: 155, b: 255 },
+        { r: 56, g: 109, b: 224 },
+      ];
+      this.color = blueVariants[Math.floor(Math.random() * blueVariants.length)];
 
-      ctx.beginPath();
-      ctx.moveTo(p0[0], p0[1]);
-      ctx.lineTo(p1[0], p1[1]);
-      ctx.lineTo(p2[0], p2[1]);
-      ctx.closePath();
-      ctx.fillStyle = `rgba(59, 130, 246, ${alpha})`;
-      ctx.fill();
+      this.life = initial ? 1 : 0;
+      this.fadeSpeed = 0.003 + Math.random() * 0.007;
     }
 
-    // Draw edges
-    for (const [i, j] of edges) {
-      const p1 = projected[i];
-      const p2 = projected[j];
-      const avgZ = (transformed[i][2] + transformed[j][2]) / 2;
-      const depthNorm = (avgZ + 1) / 2;
-      const alpha = 0.15 + depthNorm * 0.5;
+    update() {
+      if (this.life < 1) this.life += this.fadeSpeed;
 
-      ctx.beginPath();
-      ctx.moveTo(p1[0], p1[1]);
-      ctx.lineTo(p2[0], p2[1]);
-      ctx.strokeStyle = `rgba(96, 165, 250, ${alpha})`;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
+      this.x += this.vx;
+      this.y += this.vy;
+      this.z += this.vz;
 
-    // Draw vertices
-    for (let i = 0; i < projected.length; i++) {
-      const p = projected[i];
-      const depthNorm = (transformed[i][2] + 1) / 2;
-      const alpha = 0.3 + depthNorm * 0.7;
-      const radius = 1.5 + depthNorm * 2;
+      this.rotX += this.rotSpeedX;
+      this.rotY += this.rotSpeedY;
+      this.rotZ += this.rotSpeedZ;
 
-      ctx.beginPath();
-      ctx.arc(p[0], p[1], radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(96, 165, 250, ${alpha})`;
-      ctx.fill();
+      if (this.z > 1 || this.z < 0) this.vz *= -1;
+      this.z = Math.max(0, Math.min(1, this.z));
 
-      // Glow on nearest vertices
-      if (depthNorm > 0.7) {
-        ctx.beginPath();
-        ctx.arc(p[0], p[1], radius + 4, 0, Math.PI * 2);
-        const glow = ctx.createRadialGradient(p[0], p[1], radius, p[0], p[1], radius + 6);
-        glow.addColorStop(0, `rgba(59, 130, 246, ${(depthNorm - 0.7) * 0.8})`);
-        glow.addColorStop(1, 'rgba(59, 130, 246, 0)');
-        ctx.fillStyle = glow;
-        ctx.fill();
+      if (this.y < -0.4 || this.y > 1.4 || this.x < -0.4 || this.x > 1.4) {
+        this.reset(false);
+        this.y = 1.3 + Math.random() * 0.2;
+        this.x = Math.random() * 1.4 - 0.2;
       }
     }
 
-    requestAnimationFrame(draw);
+    // Returns screen position for gradient influence
+    getScreenPos() {
+      const parallaxStrength = 40 * this.z;
+      const px = (mouseX - 0.5) * parallaxStrength;
+      const py = (mouseY - 0.5) * parallaxStrength;
+      return {
+        sx: this.x * W + px,
+        sy: this.y * H + py,
+        intensity: this.z * this.size / 280 * Math.min(this.life, 1),
+      };
+    }
+
+    draw(ctx, W, H) {
+      const life = Math.min(this.life, 1);
+      const scale = (0.4 + this.z * 0.6);
+      const half = (this.size * scale) / 2;
+
+      const parallaxStrength = 40 * this.z;
+      const px = (mouseX - 0.5) * parallaxStrength;
+      const py = (mouseY - 0.5) * parallaxStrength;
+      const cx = this.x * W + px;
+      const cy = this.y * H + py;
+
+      const cosX = Math.cos(this.rotX), sinX = Math.sin(this.rotX);
+      const cosY = Math.cos(this.rotY), sinY = Math.sin(this.rotY);
+      const cosZ = Math.cos(this.rotZ), sinZ = Math.sin(this.rotZ);
+
+      // Transform all 8 vertices
+      const transformed = cubeVerts.map(([vx, vy, vz]) => {
+        return rotatePoint3D(vx * half, vy * half, vz * half, cosX, sinX, cosY, sinY, cosZ, sinZ);
+      });
+
+      // Project to 2D with perspective
+      const perspective = 600;
+      const projected = transformed.map(([x, y, z]) => {
+        const pScale = perspective / (perspective + z);
+        return [x * pScale, y * pScale, z];
+      });
+
+      // Collect visible faces with their properties
+      const visibleFaces = [];
+      for (const face of cubeFaces) {
+        // Transform normal
+        const [nx, ny, nz] = rotatePoint3D(
+          face.normal[0], face.normal[1], face.normal[2],
+          cosX, sinX, cosY, sinY, cosZ, sinZ
+        );
+        // Backface culling: only draw faces pointing toward camera (nz < 0 means toward viewer)
+        if (nz >= 0.05) continue;
+
+        // Lighting: dot product with light direction
+        const dot = nx * lightDir[0] + ny * lightDir[1] + nz * lightDir[2];
+        const lighting = 0.3 + Math.max(0, -dot) * 0.7; // ambient + diffuse
+
+        // Average Z for sorting
+        const avgZ = face.verts.reduce((s, i) => s + transformed[i][2], 0) / 4;
+
+        visibleFaces.push({ face, lighting, avgZ, nx, ny, nz });
+      }
+
+      // Sort faces back-to-front
+      visibleFaces.sort((a, b) => b.avgZ - a.avgZ);
+
+      const { r, g, b } = this.color;
+      const baseAlpha = (0.08 + this.z * 0.22) * life;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      for (const { face, lighting } of visibleFaces) {
+        const verts = face.verts.map(i => projected[i]);
+
+        // Face fill - brighter faces feel closer / more lit
+        const faceAlpha = baseAlpha * lighting;
+        // Lighter shade for lit faces, darker for shadowed
+        const lr = Math.min(255, r + (255 - r) * lighting * 0.3);
+        const lg = Math.min(255, g + (255 - g) * lighting * 0.3);
+        const lb = Math.min(255, b + (255 - b) * lighting * 0.3);
+
+        ctx.beginPath();
+        ctx.moveTo(verts[0][0], verts[0][1]);
+        ctx.lineTo(verts[1][0], verts[1][1]);
+        ctx.lineTo(verts[2][0], verts[2][1]);
+        ctx.lineTo(verts[3][0], verts[3][1]);
+        ctx.closePath();
+
+        ctx.fillStyle = `rgba(${lr | 0}, ${lg | 0}, ${lb | 0}, ${faceAlpha})`;
+        ctx.fill();
+
+        // Edge highlights
+        const edgeAlpha = (0.15 + this.z * 0.4) * life * lighting;
+        ctx.strokeStyle = `rgba(${Math.min(255, r + 60) | 0}, ${Math.min(255, g + 60) | 0}, ${Math.min(255, b + 40) | 0}, ${edgeAlpha})`;
+        ctx.lineWidth = 1 + this.z * 1.5;
+        ctx.stroke();
+      }
+
+      // Outer glow for near cubes
+      if (this.z > 0.5 && life > 0.5) {
+        const glowStrength = ((this.z - 0.5) / 0.5) * life;
+        const glowSize = half * 1.2;
+        const gradient = ctx.createRadialGradient(0, 0, half * 0.3, 0, 0, glowSize);
+        gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${0.06 * glowStrength})`);
+        gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+        ctx.fillStyle = gradient;
+        ctx.fillRect(-glowSize, -glowSize, glowSize * 2, glowSize * 2);
+      }
+
+      ctx.restore();
+    }
   }
 
-  draw();
+  for (let i = 0; i < CUBE_COUNT; i++) {
+    cubes.push(new FloatingCube());
+  }
+
+  function drawBackground() {
+    // Base gradient
+    const baseGrad = ctx.createLinearGradient(0, 0, W * 0.3, H);
+    baseGrad.addColorStop(0, '#060b18');
+    baseGrad.addColorStop(0.5, '#0a0f1c');
+    baseGrad.addColorStop(1, '#080d1a');
+    ctx.fillStyle = baseGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Dynamic gradient blobs influenced by nearby cubes
+    for (const cube of cubes) {
+      const { sx, sy, intensity } = cube.getScreenPos();
+      if (intensity < 0.05) continue;
+
+      const { r, g, b } = cube.color;
+      const radius = cube.size * (0.6 + cube.z * 1.2);
+      const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, radius);
+      const alpha = 0.04 * intensity;
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha})`);
+      grad.addColorStop(0.6, `rgba(${r}, ${g}, ${b}, ${alpha * 0.3})`);
+      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(sx - radius, sy - radius, radius * 2, radius * 2);
+    }
+  }
+
+  function animate() {
+    // Smooth mouse
+    mouseX += (targetMouseX - mouseX) * 0.05;
+    mouseY += (targetMouseY - mouseY) * 0.05;
+
+    drawBackground();
+
+    // Sort cubes by depth (far first)
+    cubes.sort((a, b) => a.z - b.z);
+
+    for (const cube of cubes) {
+      cube.update();
+      cube.draw(ctx, W, H);
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
 })();
 
 // ===== Seamless infinite tech scroll with drag =====
