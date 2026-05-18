@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "dev": "npx serve ."
+  },
+  "devDependencies": {
+    "shadcn": "^4.0.8"
+  }
+}

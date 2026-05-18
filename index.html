@@ -7,20 +7,22 @@
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+  <!-- Fixed full-page Dot Grid background -->
+  <div id="bg-canvas"></div>
+
   <!-- Navigation -->
   <nav id="navbar">
     <div class="nav-container">
       <a href="#hero" class="nav-logo">AR</a>
       <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="#experience">EXPERIENCE</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
       </div>
+      <a href="#contact" class="nav-cta">GET IN TOUCH</a>
       <button class="nav-toggle" aria-label="Toggle navigation">
         <span></span>
         <span></span>
@@ -31,92 +33,19 @@
 
   <!-- Hero Section -->
   <section id="hero">
-    <canvas id="hero-bg-canvas"></canvas>
     <div class="hero-inner">
-      <div class="hero-content">
-        <p class="hero-greeting">Hi, my name is</p>
-        <h1 class="hero-name glow-text">Aman Ravishankar.</h1>
-        <h2 class="hero-tagline">I build systems that scale.</h2>
-        <p class="hero-description">
-          I'm a Computer Science and Statistics student at the University of Illinois at Urbana-Champaign,
-          passionate about distributed systems, backend engineering, and building software that makes an impact.
-        </p>
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary glow-btn">View My Work</a>
-          <a href="#contact" class="btn btn-outline">Get In Touch</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tech Scroll Bar -->
-  <section id="tech-scroll">
-    <div class="scroll-track">
-      <div class="scroll-content">
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python"><span>Python</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++"><span>C++</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C"><span>C</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg" alt="Go"><span>Go</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java"><span>Java</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swift/swift-original.svg" alt="Swift"><span>Swift</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker"><span>Docker</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="Redis"><span>Redis</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" alt="TensorFlow"><span>TensorFlow</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" alt="Flask"><span>Flask</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prometheus/prometheus-original.svg" alt="Prometheus"><span>Prometheus</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/grafana/grafana-original.svg" alt="Grafana"><span>Grafana</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git"><span>Git</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg" alt="Firebase"><span>Firebase</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" alt="NumPy"><span>NumPy</span></div>
-        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" alt="Pandas"><span>Pandas</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about">
-    <div class="container">
-      <h2 class="section-title glow-text">About Me</h2>
-      <div class="about-content">
-        <div class="about-text">
-          <p>
-            I'm a junior at the <strong>University of Illinois at Urbana-Champaign</strong> pursuing a
-            Bachelor of Science in <strong>Computer Science and Statistics</strong> with a 3.92 GPA.
-            My coursework spans Data Structures, Algorithms, Operating Systems, Machine Learning,
-            Databases, Computer Networking, and more.
-          </p>
-          <p>
-            I love building things from the ground up, whether it's a distributed key-value store
-            that handles 15,000+ requests per second, an AI inference mesh that routes prompts
-            across servers, or a mobile app that helps friends save memories together.
-          </p>
-          <p>
-            When I'm not coding, you can find me exploring new technologies, contributing to
-            open-source projects, or diving into the latest research on distributed systems
-            and machine learning.
-          </p>
-        </div>
-        <div class="about-education">
-          <div class="education-card">
-            <div class="education-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 4 3 6 3s6-1 6-3v-5"/></svg>
-            </div>
-            <h3>University of Illinois at Urbana-Champaign</h3>
-            <p class="education-degree">B.S. in Computer Science and Statistics</p>
-            <p class="education-meta">August 2023 - May 2027 | GPA: 3.92/4.00</p>
-            <div class="coursework">
-              <span>Data Structures</span>
-              <span>Algorithms</span>
-              <span>Operating Systems</span>
-              <span>Machine Learning</span>
-              <span>Databases</span>
-              <span>Computer Networking</span>
-              <span>Computer Architecture</span>
-              <span>Advanced Statistics</span>
-              <span>Data Mining</span>
-            </div>
-          </div>
-        </div>
+      <h1 class="hero-name" aria-label="Hi, I'm Aman">
+        <span id="typed" aria-hidden="true"></span><span class="hero-cursor" aria-hidden="true"></span>
+      </h1>
+      <p class="hero-sub">CS B.S. + M.C.S. student at <strong>UIUC</strong></p>
+      <h2 class="hero-tagline">I build systems that scale<span class="hero-dot">.</span></h2>
+      <p class="hero-description">
+        Passionate about distributed systems, backend engineering,
+        and building software that makes an impact.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">VIEW MY WORK</a>
+        <a href="#contact" class="btn btn-outline">GET IN TOUCH</a>
       </div>
     </div>
   </section>
@@ -124,60 +53,50 @@
   <!-- Experience Section -->
   <section id="experience">
     <div class="container">
-      <h2 class="section-title glow-text">Experience</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <div>
-                <h3>Software Engineer Intern</h3>
-                <p class="company">CNH Industrial</p>
-              </div>
-              <div class="timeline-meta">
-                <span class="location">Oakbrook, IL</span>
-                <span class="date">May 2025 - August 2025</span>
-              </div>
-            </div>
-            <ul class="timeline-details">
+      <h2 class="section-title"><span class="title-index"></span>Experience</h2>
+      <div class="exp-list">
+        <article class="exp-item">
+          <div class="exp-year" aria-hidden="true">2025</div>
+          <div class="exp-body">
+            <h3 class="exp-role">
+              Software Engineer Intern
+              <span class="exp-co"><span class="exp-at">@</span> CNH Industrial</span>
+            </h3>
+            <p class="exp-meta">May 2025 &ndash; Aug 2025 &nbsp;·&nbsp; Oakbrook, IL</p>
+            <ul class="exp-points">
               <li>Architected a fault and alarm popup system in C to replace a legacy design, enabling scalable error logic across 30+ planter models and improving long-term system maintainability over 10 subsystems</li>
               <li>Streamlined signal monitoring for fault detection by eliminating redundancies, cutting the number of tracked signals by 35% and reducing processing overhead in the simulation environment</li>
               <li>Built Python automation scripts to maintain format databases, reducing future manual workload by 25%</li>
             </ul>
-            <div class="timeline-tags">
+            <div class="tag-row">
               <span>C</span>
               <span>Python</span>
               <span>Embedded Systems</span>
             </div>
           </div>
-        </div>
+        </article>
 
-        <div class="timeline-item">
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <div>
-                <h3>Software Engineer</h3>
-                <p class="company">Vault!</p>
-              </div>
-              <div class="timeline-meta">
-                <span class="location">Champaign, IL</span>
-                <span class="date">May 2024 - May 2025</span>
-              </div>
-            </div>
-            <ul class="timeline-details">
+        <article class="exp-item">
+          <div class="exp-year" aria-hidden="true">2024</div>
+          <div class="exp-body">
+            <h3 class="exp-role">
+              Software Engineer
+              <span class="exp-co"><span class="exp-at">@</span> Vault!</span>
+            </h3>
+            <p class="exp-meta">May 2024 &ndash; May 2025 &nbsp;·&nbsp; Champaign, IL</p>
+            <ul class="exp-points">
               <li>Co-founded a mobile iOS application with 3,000+ impressions aimed at helping friend groups and organizations save memories in a digital time vault, utilizing Swift and SwiftUI</li>
               <li>Developed and optimized key frontend functionalities, including efficient loading pages that increased speeds by over 50%, and integrated custom animations to enhance user engagement by 30%</li>
               <li>Integrated Firebase to enable user authentication and database management, ensuring secure storage and retrieval of over 1,000 user photos and managed data for more than 200 unique users</li>
             </ul>
-            <div class="timeline-tags">
+            <div class="tag-row">
               <span>Swift</span>
               <span>SwiftUI</span>
               <span>Firebase</span>
               <span>iOS</span>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
@@ -185,135 +104,99 @@
   <!-- Projects Section -->
   <section id="projects">
     <div class="container">
-      <h2 class="section-title glow-text">Projects</h2>
-      <div class="projects-grid">
+      <h2 class="section-title"><span class="title-index"></span>Projects</h2>
+      <div class="proj-list">
 
-        <div class="project-card">
-          <div class="project-header">
-            <a href="https://github.com/amanrav24/RingCache" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="RingCache on GitHub">
-              <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            </a>
-            <span class="project-date">Jan 2026 - Feb 2026</span>
+        <article class="proj-item">
+          <span class="proj-num" aria-hidden="true">01</span>
+          <div class="proj-content">
+            <div class="proj-head">
+              <h3>RingCache</h3>
+              <a href="https://github.com/amanrav24/RingCache" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="RingCache on GitHub">
+                <span>View code</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+              </a>
+            </div>
+            <p class="proj-date">Jan 2026 &ndash; Feb 2026</p>
+            <p class="proj-desc">
+              A distributed key-value store in C++ handling 15,000+ requests/sec with &lt;1ms average latency.
+              Uses consistent hashing to restrict data migration during cluster scaling, with a multi-threaded
+              TCP server for robust node-to-node communication.
+            </p>
+            <ul class="proj-highlights">
+              <li>Dockerized 5-node distributed cluster validated across 20,000+ key operations</li>
+              <li>Lock-free metrics engine using std::memory_order_relaxed atomics</li>
+              <li>Live monitoring via Prometheus and Grafana dashboards</li>
+            </ul>
+            <div class="tag-row">
+              <span>C++</span>
+              <span>Docker</span>
+              <span>Prometheus</span>
+              <span>Grafana</span>
+            </div>
           </div>
-          <h3>RingCache</h3>
-          <p>
-            A distributed key-value store in C++ handling 15,000+ requests/sec with &lt;1ms average latency.
-            Uses consistent hashing to restrict data migration during cluster scaling, with a multi-threaded
-            TCP server for robust node-to-node communication.
-          </p>
-          <ul class="project-highlights">
-            <li>Dockerized 5-node distributed cluster validated across 20,000+ key operations</li>
-            <li>Lock-free metrics engine using std::memory_order_relaxed atomics</li>
-            <li>Live monitoring via Prometheus and Grafana dashboards</li>
-          </ul>
-          <div class="project-tags">
-            <span>C++</span>
-            <span>Docker</span>
-            <span>Prometheus</span>
-            <span>Grafana</span>
-          </div>
-        </div>
+        </article>
 
-        <div class="project-card">
-          <div class="project-header">
-            <a href="https://github.com/amanrav24/inference_mesh" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Inference Mesh on GitHub">
-              <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            </a>
-            <span class="project-date">Dec 2025 - Jan 2026</span>
+        <article class="proj-item">
+          <span class="proj-num" aria-hidden="true">02</span>
+          <div class="proj-content">
+            <div class="proj-head">
+              <h3>Distributed AI Inference Mesh</h3>
+              <a href="https://github.com/amanrav24/inference_mesh" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Inference Mesh on GitHub">
+                <span>View code</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+              </a>
+            </div>
+            <p class="proj-date">Dec 2025 &ndash; Jan 2026</p>
+            <p class="proj-desc">
+              A distributed AI inference orchestrator using Go and gRPC in a hub-and-spoke topology,
+              decoupling client requests from Python workers to enable scalable prompt processing
+              across multiple servers.
+            </p>
+            <ul class="proj-highlights">
+              <li>Smart scheduling policy backed by Redis, reducing P99 latency by 15%</li>
+              <li>Zero-downtime controller recovery via Redis TTL heartbeats</li>
+              <li>Automated system validation and fault tolerance with Bash scripts</li>
+            </ul>
+            <div class="tag-row">
+              <span>Go</span>
+              <span>gRPC</span>
+              <span>Redis</span>
+              <span>Python</span>
+            </div>
           </div>
-          <h3>Distributed AI Inference Mesh</h3>
-          <p>
-            A distributed AI inference orchestrator using Go and gRPC in a hub-and-spoke topology,
-            decoupling client requests from Python workers to enable scalable prompt processing
-            across multiple servers.
-          </p>
-          <ul class="project-highlights">
-            <li>Smart scheduling policy backed by Redis, reducing P99 latency by 15%</li>
-            <li>Zero-downtime controller recovery via Redis TTL heartbeats</li>
-            <li>Automated system validation and fault tolerance with Bash scripts</li>
-          </ul>
-          <div class="project-tags">
-            <span>Go</span>
-            <span>gRPC</span>
-            <span>Redis</span>
-            <span>Python</span>
-          </div>
-        </div>
+        </article>
 
-        <div class="project-card">
-          <div class="project-header">
-            <a href="https://github.com/amanrav24/UNET-Flood-Segmentation" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="UNET Flood Segmentation on GitHub">
-              <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            </a>
-            <span class="project-date">Jul 2024 - Aug 2024</span>
+        <article class="proj-item">
+          <span class="proj-num" aria-hidden="true">03</span>
+          <div class="proj-content">
+            <div class="proj-head">
+              <h3>UNET Flood Segmentation Model</h3>
+              <a href="https://github.com/amanrav24/UNET-Flood-Segmentation" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="UNET Flood Segmentation on GitHub">
+                <span>View code</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+              </a>
+            </div>
+            <p class="proj-date">Jul 2024 &ndash; Aug 2024</p>
+            <p class="proj-desc">
+              A deep learning UNet-based segmentation model with 8M+ parameters, achieving 90%+ accuracy
+              in detecting flooded areas from satellite imagery. Built with TensorFlow and visualized
+              with Matplotlib.
+            </p>
+            <ul class="proj-highlights">
+              <li>8M+ parameter model trained on satellite flood imagery</li>
+              <li>90%+ segmentation accuracy for flood detection</li>
+              <li>Visual analysis and reporting with Matplotlib</li>
+            </ul>
+            <div class="tag-row">
+              <span>Python</span>
+              <span>TensorFlow</span>
+              <span>Deep Learning</span>
+              <span>Matplotlib</span>
+            </div>
           </div>
-          <h3>UNET Flood Segmentation Model</h3>
-          <p>
-            A deep learning UNet-based segmentation model with 8M+ parameters, achieving 90%+ accuracy
-            in detecting flooded areas from satellite imagery. Built with TensorFlow and visualized
-            with Matplotlib.
-          </p>
-          <ul class="project-highlights">
-            <li>8M+ parameter model trained on satellite flood imagery</li>
-            <li>90%+ segmentation accuracy for flood detection</li>
-            <li>Visual analysis and reporting with Matplotlib</li>
-          </ul>
-          <div class="project-tags">
-            <span>Python</span>
-            <span>TensorFlow</span>
-            <span>Deep Learning</span>
-            <span>Matplotlib</span>
-          </div>
-        </div>
+        </article>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills Section -->
-  <section id="skills">
-    <div class="container">
-      <h2 class="section-title glow-text">Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-category">
-          <h3>Languages</h3>
-          <div class="skill-tags">
-            <span>Python</span>
-            <span>C++</span>
-            <span>C</span>
-            <span>Go</span>
-            <span>Java</span>
-            <span>SQL</span>
-            <span>Swift</span>
-            <span>HTML/CSS</span>
-            <span>R</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h3>Technologies</h3>
-          <div class="skill-tags">
-            <span>Redis</span>
-            <span>Flask</span>
-            <span>Prometheus</span>
-            <span>Grafana</span>
-            <span>TensorFlow</span>
-            <span>Scikit-learn</span>
-            <span>NumPy</span>
-            <span>Pandas</span>
-            <span>Selenium</span>
-            <span>BeautifulSoup</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h3>Developer Tools</h3>
-          <div class="skill-tags">
-            <span>Git/GitHub</span>
-            <span>Docker</span>
-            <span>VS Code</span>
-            <span>Jira</span>
-            <span>Postman</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -321,13 +204,13 @@
   <!-- Contact Section -->
   <section id="contact">
     <div class="container">
-      <h2 class="section-title glow-text">Get In Touch</h2>
+      <h2 class="section-title">Get In Touch</h2>
       <div class="contact-content">
         <p>
           I'm currently looking for new opportunities and my inbox is always open.
           Whether you have a question, want to collaborate, or just want to say hi, I'd love to hear from you.
         </p>
-        <a href="mailto:amanravishankar.2@gmail.com" class="btn btn-primary">Say Hello</a>
+        <a href="mailto:amanravishankar.2@gmail.com" class="btn btn-primary">SAY HELLO</a>
         <div class="social-links">
           <a href="https://github.com/amanrav24" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
@@ -349,5 +232,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="hero3d.js" defer></script>
 </body>
 </html>
