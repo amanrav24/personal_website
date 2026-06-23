@@ -4,234 +4,195 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aman Ravishankar</title>
+  <meta name="description" content="Aman Ravishankar — CS B.S. + M.C.S. student at UIUC. Distributed systems & backend engineering.">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Fixed full-page Dot Grid background -->
-  <div id="bg-canvas"></div>
 
-  <!-- Navigation -->
-  <nav id="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="nav-logo">AR</a>
-      <div class="nav-links">
-        <a href="#experience">EXPERIENCE</a>
-        <a href="#projects">PROJECTS</a>
-        <a href="#contact">CONTACT</a>
+  <!-- ===== NAV / WINDOW CHROME ===== -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="nav-chrome">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="nav-path">aman@uiuc:~/portfolio</span>
       </div>
-      <a href="#contact" class="nav-cta">GET IN TOUCH</a>
-      <button class="nav-toggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <nav class="nav-links">
+        <a href="#experience">experience</a>
+        <a href="#projects">projects</a>
+        <a href="#contact">contact</a>
+        <a href="mailto:amanravishankar.2@gmail.com" class="nav-cta">get in touch</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- Hero Section -->
-  <section id="hero">
-    <div class="hero-inner">
-      <h1 class="hero-name" aria-label="Hi, I'm Aman">
-        <span id="typed" aria-hidden="true"></span><span class="hero-cursor" aria-hidden="true"></span>
-      </h1>
-      <p class="hero-sub">CS B.S. + M.C.S. student at <strong>UIUC</strong></p>
-      <h2 class="hero-tagline">I build systems that scale<span class="hero-dot">.</span></h2>
-      <p class="hero-description">
-        Passionate about distributed systems, backend engineering,
-        and building software that makes an impact.
-      </p>
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="prompt"><span class="p-user">aman@uiuc</span><span class="p-sep">:</span><span class="p-path">~</span><span class="p-dollar">$</span> ./hello.sh</div>
+      <h1 class="hero-title"><span class="typed">Hey, I'm Aman.</span></h1>
+      <div class="prompt prompt-2"><span class="p-user">aman@uiuc</span><span class="p-sep">:</span><span class="p-path">~</span><span class="p-dollar">$</span> cat whoami.txt</div>
+      <p class="hero-intro"><span class="marker">&gt;</span> CS B.S. + M.C.S. student at <span class="hl">UIUC</span>. I care about distributed systems, backend engineering, and building software that makes an impact.</p>
       <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">VIEW MY WORK</a>
-        <a href="#contact" class="btn btn-outline">GET IN TOUCH</a>
+        <a href="#projects" class="btn btn-work">view work <span class="arrow">↓</span></a>
+        <a href="#contact" class="btn btn-ghost">say hello</a>
       </div>
-    </div>
-  </section>
+      <div class="hero-status">
+        <span class="status-item"><span class="status-dot"></span>available for new roles</span>
+        <span class="status-dot-sep">·</span><span>champaign, il</span>
+      </div>
+    </section>
 
-  <!-- Experience Section -->
-  <section id="experience">
-    <div class="container">
-      <h2 class="section-title"><span class="title-index"></span>Experience</h2>
-      <div class="exp-list">
-        <article class="exp-item">
-          <div class="exp-year" aria-hidden="true">2025</div>
-          <div class="exp-body">
-            <h3 class="exp-role">
-              Software Engineer Intern
-              <span class="exp-co"><span class="exp-at">@</span> CNH Industrial</span>
-            </h3>
-            <p class="exp-meta">May 2025 &ndash; Aug 2025 &nbsp;·&nbsp; Oakbrook, IL</p>
-            <ul class="exp-points">
-              <li>Architected a fault and alarm popup system in C to replace a legacy design, enabling scalable error logic across 30+ planter models and improving long-term system maintainability over 10 subsystems</li>
-              <li>Streamlined signal monitoring for fault detection by eliminating redundancies, cutting the number of tracked signals by 35% and reducing processing overhead in the simulation environment</li>
-              <li>Built Python automation scripts to maintain format databases, reducing future manual workload by 25%</li>
-            </ul>
-            <div class="tag-row">
-              <span>C</span>
-              <span>Python</span>
-              <span>Embedded Systems</span>
-            </div>
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience" class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="prefix">$</span> ls ~/experience</h2>
+        <span class="section-count">2 entries</span>
+      </div>
+
+      <div class="card-stack">
+        <article class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Software Engineer Intern <span class="at">@ CNH Industrial</span></div>
+            <div class="exp-date">May 2025 – Aug 2025</div>
+          </div>
+          <div class="exp-loc">Oakbrook, IL</div>
+          <ul class="bullets">
+            <li><span class="b-mark">▸</span><span>Architected a fault &amp; alarm popup system in C to replace a legacy design, enabling scalable error logic across 30+ planter models and improving maintainability over 10 subsystems.</span></li>
+            <li><span class="b-mark">▸</span><span>Streamlined signal monitoring for fault detection by eliminating redundancies, cutting tracked signals by 35% and reducing processing overhead in the simulation environment.</span></li>
+            <li><span class="b-mark">▸</span><span>Built Python automation scripts to maintain format databases, reducing future manual workload by 25%.</span></li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">C</span>
+            <span class="tag">Python</span>
+            <span class="tag">Embedded Systems</span>
           </div>
         </article>
 
-        <article class="exp-item">
-          <div class="exp-year" aria-hidden="true">2024</div>
-          <div class="exp-body">
-            <h3 class="exp-role">
-              Software Engineer
-              <span class="exp-co"><span class="exp-at">@</span> Vault!</span>
-            </h3>
-            <p class="exp-meta">May 2024 &ndash; May 2025 &nbsp;·&nbsp; Champaign, IL</p>
-            <ul class="exp-points">
-              <li>Co-founded a mobile iOS application with 3,000+ impressions aimed at helping friend groups and organizations save memories in a digital time vault, utilizing Swift and SwiftUI</li>
-              <li>Developed and optimized key frontend functionalities, including efficient loading pages that increased speeds by over 50%, and integrated custom animations to enhance user engagement by 30%</li>
-              <li>Integrated Firebase to enable user authentication and database management, ensuring secure storage and retrieval of over 1,000 user photos and managed data for more than 200 unique users</li>
-            </ul>
-            <div class="tag-row">
-              <span>Swift</span>
-              <span>SwiftUI</span>
-              <span>Firebase</span>
-              <span>iOS</span>
-            </div>
+        <article class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Software Engineer <span class="at">@ Vault!</span></div>
+            <div class="exp-date">May 2024 – May 2025</div>
+          </div>
+          <div class="exp-loc">Champaign, IL</div>
+          <ul class="bullets">
+            <li><span class="b-mark">▸</span><span>Co-founded a mobile iOS app with 3,000+ impressions helping friend groups and organizations save memories in a digital time vault, built with Swift &amp; SwiftUI.</span></li>
+            <li><span class="b-mark">▸</span><span>Developed and optimized key frontend functionality, including loading pages that increased speeds by 50%+, and integrated custom animations that boosted engagement by 30%.</span></li>
+            <li><span class="b-mark">▸</span><span>Integrated Firebase for authentication and database management, securely storing 1,000+ user photos and managing data for 200+ unique users.</span></li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Swift</span>
+            <span class="tag">SwiftUI</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">iOS</span>
           </div>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Projects Section -->
-  <section id="projects">
-    <div class="container">
-      <h2 class="section-title"><span class="title-index"></span>Projects</h2>
-      <div class="proj-list">
-
-        <article class="proj-item">
-          <span class="proj-num" aria-hidden="true">01</span>
-          <div class="proj-content">
-            <div class="proj-head">
-              <h3>RingCache</h3>
-              <a href="https://github.com/amanrav24/RingCache" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="RingCache on GitHub">
-                <span>View code</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-              </a>
-            </div>
-            <p class="proj-date">Jan 2026 &ndash; Feb 2026</p>
-            <p class="proj-desc">
-              A distributed key-value store in C++ handling 15,000+ requests/sec with &lt;1ms average latency.
-              Uses consistent hashing to restrict data migration during cluster scaling, with a multi-threaded
-              TCP server for robust node-to-node communication.
-            </p>
-            <ul class="proj-highlights">
-              <li>Dockerized 5-node distributed cluster validated across 20,000+ key operations</li>
-              <li>Lock-free metrics engine using std::memory_order_relaxed atomics</li>
-              <li>Live monitoring via Prometheus and Grafana dashboards</li>
-            </ul>
-            <div class="tag-row">
-              <span>C++</span>
-              <span>Docker</span>
-              <span>Prometheus</span>
-              <span>Grafana</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="proj-item">
-          <span class="proj-num" aria-hidden="true">02</span>
-          <div class="proj-content">
-            <div class="proj-head">
-              <h3>Distributed AI Inference Mesh</h3>
-              <a href="https://github.com/amanrav24/inference_mesh" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Inference Mesh on GitHub">
-                <span>View code</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-              </a>
-            </div>
-            <p class="proj-date">Dec 2025 &ndash; Jan 2026</p>
-            <p class="proj-desc">
-              A distributed AI inference orchestrator using Go and gRPC in a hub-and-spoke topology,
-              decoupling client requests from Python workers to enable scalable prompt processing
-              across multiple servers.
-            </p>
-            <ul class="proj-highlights">
-              <li>Smart scheduling policy backed by Redis, reducing P99 latency by 15%</li>
-              <li>Zero-downtime controller recovery via Redis TTL heartbeats</li>
-              <li>Automated system validation and fault tolerance with Bash scripts</li>
-            </ul>
-            <div class="tag-row">
-              <span>Go</span>
-              <span>gRPC</span>
-              <span>Redis</span>
-              <span>Python</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="proj-item">
-          <span class="proj-num" aria-hidden="true">03</span>
-          <div class="proj-content">
-            <div class="proj-head">
-              <h3>UNET Flood Segmentation Model</h3>
-              <a href="https://github.com/amanrav24/UNET-Flood-Segmentation" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="UNET Flood Segmentation on GitHub">
-                <span>View code</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-              </a>
-            </div>
-            <p class="proj-date">Jul 2024 &ndash; Aug 2024</p>
-            <p class="proj-desc">
-              A deep learning UNet-based segmentation model with 8M+ parameters, achieving 90%+ accuracy
-              in detecting flooded areas from satellite imagery. Built with TensorFlow and visualized
-              with Matplotlib.
-            </p>
-            <ul class="proj-highlights">
-              <li>8M+ parameter model trained on satellite flood imagery</li>
-              <li>90%+ segmentation accuracy for flood detection</li>
-              <li>Visual analysis and reporting with Matplotlib</li>
-            </ul>
-            <div class="tag-row">
-              <span>Python</span>
-              <span>TensorFlow</span>
-              <span>Deep Learning</span>
-              <span>Matplotlib</span>
-            </div>
-          </div>
-        </article>
-
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="prefix">$</span> ls ~/projects</h2>
+        <span class="section-count">3 entries</span>
       </div>
-    </div>
-  </section>
 
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="container">
-      <h2 class="section-title">Get In Touch</h2>
-      <div class="contact-content">
-        <p>
-          I'm currently looking for new opportunities and my inbox is always open.
-          Whether you have a question, want to collaborate, or just want to say hi, I'd love to hear from you.
-        </p>
-        <a href="mailto:amanravishankar.2@gmail.com" class="btn btn-primary">SAY HELLO</a>
-        <div class="social-links">
-          <a href="https://github.com/amanrav24" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/aman-ravi-2405lhj" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <a href="mailto:amanravishankar.2@gmail.com" aria-label="Email">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          </a>
+      <div class="proj-grid">
+        <a class="proj-card" href="https://github.com/amanrav24/RingCache" target="_blank" rel="noopener">
+          <div class="proj-top">
+            <span class="proj-num">01</span>
+            <span class="proj-link">view code ↗</span>
+          </div>
+          <div class="proj-title">RingCache</div>
+          <div class="proj-date">Jan 2026 – Feb 2026</div>
+          <p class="proj-desc">A distributed key-value store in C++ handling 15,000+ req/sec with &lt;1ms average latency. Consistent hashing limits data migration during cluster scaling, over a multi-threaded TCP server.</p>
+          <ul class="proj-bullets">
+            <li><span class="b-mark">▸</span>Dockerized 5-node cluster, 20,000+ key ops validated</li>
+            <li><span class="b-mark">▸</span>Lock-free metrics engine with relaxed atomics</li>
+            <li><span class="b-mark">▸</span>Live monitoring via Prometheus &amp; Grafana</li>
+          </ul>
+          <div class="tag-row tag-row-green">
+            <span class="tag tag-green">C++</span>
+            <span class="tag tag-green">Docker</span>
+            <span class="tag tag-green">Prometheus</span>
+            <span class="tag tag-green">Grafana</span>
+          </div>
+        </a>
+
+        <a class="proj-card" href="https://github.com/amanrav24/inference_mesh" target="_blank" rel="noopener">
+          <div class="proj-top">
+            <span class="proj-num">02</span>
+            <span class="proj-link">view code ↗</span>
+          </div>
+          <div class="proj-title">Distributed AI Inference Mesh</div>
+          <div class="proj-date">Dec 2025 – Jan 2026</div>
+          <p class="proj-desc">A distributed AI inference orchestrator in Go &amp; gRPC using a hub-and-spoke topology, decoupling client requests from Python workers for scalable prompt processing across servers.</p>
+          <ul class="proj-bullets">
+            <li><span class="b-mark">▸</span>Redis-backed scheduling, P99 latency ↓15%</li>
+            <li><span class="b-mark">▸</span>Zero-downtime recovery via Redis TTL heartbeats</li>
+            <li><span class="b-mark">▸</span>Automated fault-tolerance validation with Bash</li>
+          </ul>
+          <div class="tag-row tag-row-green">
+            <span class="tag tag-green">Go</span>
+            <span class="tag tag-green">gRPC</span>
+            <span class="tag tag-green">Redis</span>
+            <span class="tag tag-green">Python</span>
+          </div>
+        </a>
+
+        <a class="proj-card" href="https://github.com/amanrav24/UNET-Flood-Segmentation" target="_blank" rel="noopener">
+          <div class="proj-top">
+            <span class="proj-num">03</span>
+            <span class="proj-link">view code ↗</span>
+          </div>
+          <div class="proj-title">UNet Flood Segmentation</div>
+          <div class="proj-date">Jul 2024 – Aug 2024</div>
+          <p class="proj-desc">A deep-learning UNet segmentation model with 8M+ parameters reaching 90%+ accuracy detecting flooded areas from satellite imagery. Built with TensorFlow, visualized with Matplotlib.</p>
+          <ul class="proj-bullets">
+            <li><span class="b-mark">▸</span>8M+ parameter model on satellite flood imagery</li>
+            <li><span class="b-mark">▸</span>90%+ segmentation accuracy for flood detection</li>
+            <li><span class="b-mark">▸</span>Visual analysis &amp; reporting with Matplotlib</li>
+          </ul>
+          <div class="tag-row tag-row-green">
+            <span class="tag tag-green">Python</span>
+            <span class="tag tag-green">TensorFlow</span>
+            <span class="tag tag-green">Deep Learning</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section">
+      <div class="contact-panel">
+        <div class="prompt"><span class="p-user">aman@uiuc</span><span class="p-sep">:</span><span class="p-path">~</span><span class="p-dollar">$</span> ./contact.sh</div>
+        <h2 class="contact-title">Let's build something.</h2>
+        <p class="contact-text">I'm currently looking for new opportunities and my inbox is always open. Whether you have a question, want to collaborate, or just want to say hi — I'd love to hear from you.</p>
+        <div class="contact-actions">
+          <a href="mailto:amanravishankar.2@gmail.com" class="btn btn-solid">say hello <span>→</span></a>
+          <div class="contact-socials">
+            <a href="https://github.com/amanrav24" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/aman-ravi-2405lhj" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:amanravishankar.2@gmail.com">Email</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer>
-    <p>Designed & Built by Aman Ravishankar</p>
+  </main>
+
+  <!-- ===== FOOTER STATUS BAR ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-left"><span class="status-dot status-dot-static"></span>© 2026 Aman Ravishankar</span>
+      <span>designed &amp; built in the terminal</span>
+    </div>
   </footer>
 
-  <script src="script.js"></script>
-  <script src="hero3d.js" defer></script>
 </body>
 </html>
